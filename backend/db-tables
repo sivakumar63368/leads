@@ -1,0 +1,49 @@
+CREATE DATABASE IF NOT EXISTS demo_db;
+
+USE demo_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(150)
+);
+
+INSERT INTO users (name, email) VALUES ('Test','test@example.com');
+INSERT INTO users (name,email) Values ('Siva','sivakumarmuthukrishnan@gmail.com');
+
+SELECT * FROM users ORDER BY id DESC;
+
+============================================================================================
+
+CREATE DATABASE IF NOT EXISTS leads;
+
+USE leads;
+
+create table leads_data(
+    id int auto_increment primary key,
+    landing_date date,
+    speaking_date date,
+    appointment_date date,
+    business_name varchar(255),
+    business_location varchar(255),
+    contact_person varchar(255),
+    contact_number varchar(50),
+    number_of_reels_wanted text,
+    quotation_sent enum('yes','no') default null,
+    whatsapp_sent enum('yes', 'no') default null,
+    remarks text,
+    lead_status enum('inprogress','intrested','not-intrested', 'rnr', 'postponed', 'converted', 'followup') default null
+);
+
+select * from leads_data;
+
+create table users (
+    id int auto_increment primary key,
+    user_name varchar(255),
+    password varchar(255)
+);
+
+select * from users;
+
+
+
